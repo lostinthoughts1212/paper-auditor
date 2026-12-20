@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-auditor"
+version = "0.1.0"
+description = "Hybrid Deterministic + LLM Research Paper Data Auditor for arXiv LaTeX sources"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=1.0.0",
+    "pydantic>=2.0.0",
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "python-dotenv>=1.0.0",
+    "streamlit>=1.40.0",
+]
+
+[project.optional-dependencies]
+latex = [
+    "pylatexenc>=2.10",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+audit = "auditor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
